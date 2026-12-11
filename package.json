@@ -1,0 +1,1 @@
+{"name":"aditya-portfolio","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview","predev":"node prepare.mjs","prebuild":"node prepare.mjs"},"dependencies":{"@designcodeio/threeui":"^1.2.0","@fontsource-variable/onest":"^5.3.2","gsap":"^3.15.1","playwright-core":"^1.66.0","react":"^19.3.1","react-dom":"^19.3.1","vite":"^8.4.2"}}
