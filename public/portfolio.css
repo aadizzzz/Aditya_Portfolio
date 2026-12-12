@@ -1,0 +1,20 @@
+@font-face{font-family:Portfolio;src:url(/onest.woff2);font-weight:100 900;font-display:swap}
+body .hero h1.display{font-family:Portfolio,sans-serif!important;font-size:clamp(54px,6.2vw,112px)!important;line-height:.99!important;letter-spacing:-.058em!important}
+.hero .mask-line:last-child{display:none}
+body .nav-link .alt{font-family:Portfolio,sans-serif}
+.card{position:relative}.visit{position:absolute;inset:0;z-index:6}
+.visit:focus-visible,.chip:focus-visible{outline:2px solid white;outline-offset:5px}
+.card-meta span:first-child{white-space:normal;line-height:1.5;letter-spacing:.035em}
+.card-meta span:last-child{white-space:nowrap}
+body .card-lab b{font-size:clamp(24px,3vw,52px)!important;letter-spacing:-.045em}
+body .fin .cta{text-transform:none;letter-spacing:.02em}
+body .word-fb{font-size:15vw}
+@media(max-width:650px){body .hero h1.display{font-size:clamp(48px,14vw,72px)!important}.hero-sub{max-width:24ch}.card-meta{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+body .card-lab{bottom:42%;left:6%;right:6%;text-shadow:0 2px 12px #000,0 1px 30px #000}
+body .card-lab b{text-transform:none;font-weight:450;line-height:1.25}
+body .card-meta{font-size:13px;line-height:1.5;color:#eee;text-transform:none}
+body .card-meta span:first-child{letter-spacing:0}
+.fg[data-fg="pathways"]{filter:opacity(.46)}
+body .hero h1.display{font-size:clamp(44px,5.45vw,98px)!important}
+@media(max-width:650px){body .hero h1.display{font-size:clamp(36px,12vw,66px)!important}}

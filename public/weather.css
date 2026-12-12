@@ -1,0 +1,66 @@
+#weather{font:500 11px Portfolio,sans-serif;letter-spacing:.14em;text-transform:uppercase;min-height:36px;text-align:left;padding:0;cursor:pointer}
+#weather:hover{text-decoration:underline;text-underline-offset:5px}
+#weather:before{content:'';display:inline-block;width:7px;height:7px;border-radius:100%;background:#ec4737;margin-right:10px}
+#climate{width:min(420px,92vw);max-height:85dvh;border:1px solid #8886;border-radius:16px;padding:28px;background:#11171e;color:#f3f6fa;font:400 15px/1.5 Portfolio,sans-serif;cursor:auto;box-shadow:0 24px 90px #0005}
+#climate::backdrop{background:#09121c88;backdrop-filter:blur(7px)}
+#climate h2{font:450 30px/1.2 Portfolio,sans-serif;letter-spacing:-.04em;margin:0 30px 12px 0}
+#climate p{margin:12px 0}
+#climate button,#climate input{cursor:pointer;font:inherit;color:inherit;padding:9px 12px;border:1px solid #8888;border-radius:7px;background:transparent;min-height:44px}
+#climate button:hover{background:#8883}
+#climate .close{position:absolute;right:12px;top:10px;border:none;font-size:25px}
+#climate form{margin:20px 0 10px}
+#climate form div{display:flex;gap:8px;margin-top:6px}
+#climate input{min-width:0;flex:1;cursor:text;font-size:16px}
+#climate #places button{display:block;width:100%;text-align:left;margin:6px 0}
+#climate #clockMode{border:none;text-decoration:underline;padding-left:0}
+#climate small{display:block;opacity:.8;margin-top:12px}
+#climate a{text-decoration:underline}
+#flurries{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+html[data-weather=Snow] #gl{filter:saturate(.42) brightness(1.15)}
+html[data-weather=Snow] .fg img,html[data-weather=Snow] .card-fr{filter:grayscale(.85) brightness(1.45) drop-shadow(0 -3px 1px #dceeffaa)}
+html[data-weather=Snow] #weather:before{background:#80afdc}
+html[data-light=day]{color-scheme:light;--bone:#142330;--bone-dim:#27394a;--muted:#364957;--line:#24374455;--line-soft:#24374433}
+html[data-light=day] body{background:#e0ebef;color:#132431}
+html[data-light=day] #climate{background:#f7fafb;color:#172633}
+html[data-light=day] #vignette{background:none}
+html[data-light=day] #grain{opacity:.02}
+html[data-light=day] .nav{background:linear-gradient(#edf6fbef,#edf6fb99,transparent);color:#102333;text-shadow:none}
+html[data-light=day] .nav-burger i{background:#132431}
+html[data-light=day] .hero-top :is(h1,.hero-sub,.eyebrow,.word){color:#102230!important;text-shadow:0 1px 16px #fff9!important}
+html[data-light=day] .hero-foot,html[data-light=day] .peek,html[data-light=day] .card{--bone:#fff;--bone-dim:#f3f6fa;--muted:#e1e8ee;color:white}
+html[data-light=day] .hero-side .v{color:#243949!important}
+html[data-light=day] :is(.gate-copy,.cur-head,.sec-head,.les,.fin,.foot) :is(h2,h3,h4,p,span,a,.k,.t,.word){color:#142634!important;text-shadow:none!important}
+html[data-light=day] .fin .cta{background:#f6fbff;border-color:#193543}
+html[data-light=day] .card-meta,html[data-light=day] .card-meta span{color:#152734!important;text-shadow:0 0 7px white}
+html[data-light=day] .fg{filter:opacity(.22)}
+html[data-light=day] #pre{--bone:#e4eef6;--muted:#bdcbd7;color:white}
+html[data-light=day] .nav-link{color:#142634}
+html[data-light=day] .nav.menu-open .nav-links{background:#f2f7fa}
+html[data-light=day] .nav.menu-open .nav-link span{color:#142634}
+html[data-light=day] .nav.stuck::before{background:#edf5faeb}
+html[data-light=day] body[data-layout-curriculum] .les{background:#f7fbffed;color:#142634}
+html[data-light=day] body[data-layout-curriculum] .les::before{background:#dcecf5}
+html[data-light=day] .hero-foot :is(.num,.tx,.hero-cue){color:#fff}
+html[data-light=day] .hero-top .eyebrow{margin-bottom:10px}
+#weather:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+html[data-light=day] .word-mask{filter:none!important;text-shadow:none!important}
+
+html[data-light=day] body .sec::before,html[data-light=day] body .foot::before{background:linear-gradient(transparent,#eef5f8ed 16%,#eef5f8ed 83%,transparent)!important}
+html[data-light=day] .foot{background:#edf4f6;color:#142634}
+
+/* Preserve the original top lighting. Give the dark lower gradient a
+   transparent tail beyond the fold so its edge can never form a line. */
+html[data-light=day] .hero::before{
+  inset:0;height:auto;
+  background:radial-gradient(ellipse 59% 59% at 4% 19%,#f4fafff5,#edf7ffaf 45%,transparent 85%);
+}
+html[data-light=day] .hero::after{
+  content:'';position:absolute;pointer-events:none;z-index:-1;
+  inset:69% 0 -31%;height:auto;
+  background:linear-gradient(transparent,#101a29ad 42%,#101a29cd 50%,#101a29af 59%,#101a2955 76%,#101a2911 92%,transparent);
+  opacity:var(--day-shade,1);
+}
+@media(max-width:760px){
+  html[data-light=day] .hero::before{background:linear-gradient(#e9f5fbe6,#e9f5fbce 34%,transparent 55%)}
+  html[data-light=day] .hero::after{inset:63% 0 -37%;background:linear-gradient(transparent,#101a29bc 42%,#101a29dd 50%,#101a29af 59%,#101a2955 76%,#101a2911 92%,transparent)}
+}

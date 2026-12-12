@@ -2,8 +2,14 @@ import {nativeResolution} from './native-resolution.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 const read=p=>fs.readFileSync(p,'utf8')
-const original=read('vendor/kage.html')
+const pkgAssets='node_modules/@designcodeio/threeui/lib-dist/assets/landing-pages'
+const sourcePath=fs.existsSync('vendor/kage.html')?'vendor/kage.html':pkgAssets+'/kage.html'
+const original=read(sourcePath).replace(/\r\n/g,'\n')
 if(createHash('sha256').update(original).digest('hex')!=='c8e06b90397ac246baf0ab6f32f5f6b570acc6fe03c7009f711b579fb72d9f49')throw Error('Unexpected Kage revision')
+fs.mkdirSync('public/landing-pages',{recursive:true})
+if(!fs.existsSync('public/landing-pages/secret-pathways-assets')){
+ fs.cpSync(pkgAssets+'/secret-pathways-assets','public/landing-pages/secret-pathways-assets',{recursive:true})
+}
 for(const name of ['gsap','ScrollTrigger'])fs.copyFileSync('node_modules/gsap/dist/'+name+'.min.js','public/'+name+'.min.js')
 fs.copyFileSync('node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2','public/onest.woff2')
 fs.writeFileSync('public/landing-pages/kage.html',nativeResolution(original)
